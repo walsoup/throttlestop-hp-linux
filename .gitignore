@@ -20,3 +20,7 @@ venv/
 # Run logs
 *.log
 *.csv
+
+.env
+.DS_Store
+Thumbs.db
