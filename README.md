@@ -2,6 +2,19 @@
 
 Power limits, Speed Shift, core parking and fan readout for HP laptops with Intel mobile CPUs on Linux. A ThrottleStop-style tool with a GTK window, a terminal dashboard and a CLI.
 
+![Syntax check, fan_speed.py --help, and the profile table read from source. No MSR or EC access.](docs/demo.gif)
+
+```mermaid
+flowchart TD
+  ui["CLI, TUI, or GTK"] --> choice["profile or --pl1 / --pl2 / --tau / --epp"]
+  choice --> msr["MSR 0x610 package PL1 and PL2"]
+  choice --> mmio["powercap intel-rapl-mmio zone"]
+  msr --> eff["effective limit is the lower of the two planes"]
+  mmio --> eff
+  wmi["hp-wmi fan RPM"] --> fan["fan readout"]
+  ec["EC0 when hp-wmi returns 0"] --> fan
+```
+
 Developed and tested on an HP 15-fd1xxx (Core Ultra 5 125H, Meteor Lake). Other Intel mobile CPUs and HP models are detected at runtime, but they have not been tested.
 
 ## What it does
